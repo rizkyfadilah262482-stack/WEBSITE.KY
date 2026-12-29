@@ -35,7 +35,7 @@ nav .w{display:flex;align-items:center;justify-content:space-between;height:72px
 .card svg{width:36px;height:36px;fill:none;stroke:var(--a);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.card .btn{margin-top:18px}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin-top:30px}.why>div{border-top:1px solid #267bff66;padding:8px 0 28px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.tabs .btn[aria-pressed=true]{background:var(--a)}
-.pf{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:28px}.pf .dev{animation:none;margin-bottom:8px}[hidden]{display:none!important}
+.scr.has{display:block;padding:0}.scr.has img{width:100%;height:100%;object-fit:cover;object-position:top}.pf{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:28px}.pf .dev{animation:none;margin-bottom:8px}[hidden]{display:none!important}
 .tl{counter-reset:n;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:40px}
 .tl li{border-top:2px solid #267bff55;padding:22px 16px 0 0;position:relative}.tl li:before{content:"";position:absolute;top:-7px;width:12px;height:12px;border-radius:9px;background:var(--a);box-shadow:0 0 14px var(--a)}
 .tl strong{display:block;color:#fff;font-family:Sora,sans-serif}.tl b{color:var(--a);font:700 1.5rem Sora,sans-serif}
@@ -99,7 +99,10 @@ $$('[data-j]').forEach(a=>a.onclick=()=>$('#jenis').value=a.dataset.j);
 $('#why').innerHTML=[["Premium & Modern Design","Tampilan bersih yang memperkuat citra brand."],["Responsive Website","Nyaman di ponsel, tablet, dan desktop."],["User Friendly","Navigasi jelas, mudah dipakai pengunjung."],["Custom Development","Fitur disesuaikan dengan kebutuhan Anda."],["Affordable Pricing","Pilihan paket sesuai skala dan anggaran."],["Professional Support","Pendampingan dari konsultasi hingga peluncuran."]].map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
 const cat=["Business Website","Online Store","Personal Website","Creative Website"];
 $('#tabs').innerHTML=["Semua",...cat].map((c,i)=>`<button class="btn" aria-pressed="${!i}">${c}</button>`).join('');
-$('#pf').innerHTML=cat.map((c,i)=>`<article class="card" data-c="${c}" style="filter:hue-rotate(${i*7}deg)">${dev}<h3>${c}</h3><p>${['Businesky','STRC World','Personalky','Halaman ucapan ulang tahun'][i]}</p><button class="btn" data-i="${i}">Live Preview</button></article>`).join('');
+$('#pf').innerHTML=cat.map((c,i)=>`<article class="card" data-c="${c}">${dev}<h3>${c}</h3><p>${['Businesky','STRC World','Personalky','Halaman ucapan ulang tahun'][i]}</p><button class="btn" data-i="${i}">Live Preview</button></article>`).join('');
+/* Screenshot: img/business.jpg (laptop), img/business-hp.jpg (HP), dst. */
+$$('#pf article').forEach((a,i)=>{const n=['business','store','personal','creative'][i];
+a.querySelectorAll('.scr').forEach((el,j)=>{const g=new Image();g.alt='Tampilan website '+cat[i];g.onload=()=>{el.classList.add('has');el.replaceChildren(g)};g.src=`img/${n}${j?'-hp':''}.jpg`})});
 $$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#pf article').forEach(a=>a.hidden=b.textContent!=="Semua"&&a.dataset.c!==b.textContent)});
 $$('[data-i]').forEach(b=>b.onclick=()=>{const u=CFG.preview[b.dataset.i];u?window.open(u,'_blank','noopener'):toast('Live preview belum tersedia.')});
 $('#tl').innerHTML=[["Consultation","Diskusi tujuan dan kebutuhan."],["Planning & Concept","Menyusun struktur dan konsep."],["Design & Development","Desain dibuat menjadi website."],["Review & Revision","Anda meninjau, kami rapikan."],["Launch Your Website","Website siap online."]].map(([t,d],i)=>`<li><b>0${i+1}</b><strong>${t}</strong><p>${d}</p></li>`).join('');
