@@ -62,7 +62,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--l);text-align:center}foote
 <section class="alt" id="about"><div class="w g2 rv"><h2>WE CREATE MORE THAN JUST WEBSITES.</h2><p>WEBSITEKY hadir sebagai solusi digital untuk membantu individu dan bisnis memiliki identitas online yang profesional. Kami menggabungkan kreativitas, teknologi, dan desain untuk menghasilkan website yang menarik sekaligus fungsional. Untuk UMKM, perusahaan, bisnis online, organisasi, dan personal.</p></div></section>
 <section id="services"><div class="w rv"><h2>Our Services</h2><div class="g3" id="sv"></div></div></section>
 <section class="alt"><div class="w rv"><h2>Why WEBSITEKY?</h2><div class="why" id="why"></div></div></section>
-<section id="portfolio"><div class="w rv"><h2>Our Portfolio</h2><p>Business Website, Online Store, dan Creative Website memiliki Live Preview. Personal Website masih contoh konsep.</p><div class="tabs" id="tabs"></div><div class="pf" id="pf"></div></div></section>
+<section id="portfolio"><div class="w rv"><h2>Our Portfolio</h2><p>Klik Live Preview untuk melihat tiap website secara langsung.</p><div class="tabs" id="tabs"></div><div class="pf" id="pf"></div></div></section>
 <section class="alt"><div class="w rv"><h2>How We Work</h2><ol class="tl" id="tl"></ol></div></section>
 <section id="pricing"><div class="w rv"><h2>Pricing Plan</h2><div class="g3" id="pr"></div></div></section>
 <section class="alt"><div class="w rv"><h2>Testimonial</h2><p>Ruang untuk cerita pelanggan asli kami.</p><div class="g3" id="ts"></div></div></section>
@@ -82,7 +82,7 @@ const CFG={
  instagram:"https://www.instagram.com/3056mbps/",     // tautan profil Instagram
  email:"",
  harga:["Hubungi kami","Hubungi kami","Hubungi kami"], // contoh: "Rp 0.000.000"
- preview:["https://rizkyfadilah262482-stack.github.io/businesky/","https://rizkyfadilah262482-stack.github.io/STARCHILDWORLDWIDE/","","https://rizkyfadilah262482-stack.github.io/happybirthdaycelookuh/"] // tautan project: Business, Store, Personal, Creative
+ preview:["https://rizkyfadilah262482-stack.github.io/businesky/","https://rizkyfadilah262482-stack.github.io/STARCHILDWORLDWIDE/","https://rizkyfadilah262482-stack.github.io/personalky/","https://rizkyfadilah262482-stack.github.io/happybirthdaycelookuh/"] // tautan project: Business, Store, Personal, Creative
 };
 /* ======================== */
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
@@ -99,7 +99,7 @@ $$('[data-j]').forEach(a=>a.onclick=()=>$('#jenis').value=a.dataset.j);
 $('#why').innerHTML=[["Premium & Modern Design","Tampilan bersih yang memperkuat citra brand."],["Responsive Website","Nyaman di ponsel, tablet, dan desktop."],["User Friendly","Navigasi jelas, mudah dipakai pengunjung."],["Custom Development","Fitur disesuaikan dengan kebutuhan Anda."],["Affordable Pricing","Pilihan paket sesuai skala dan anggaran."],["Professional Support","Pendampingan dari konsultasi hingga peluncuran."]].map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
 const cat=["Business Website","Online Store","Personal Website","Creative Website"];
 $('#tabs').innerHTML=["Semua",...cat].map((c,i)=>`<button class="btn" aria-pressed="${!i}">${c}</button>`).join('');
-$('#pf').innerHTML=cat.map((c,i)=>`<article class="card" data-c="${c}" style="filter:hue-rotate(${i*7}deg)">${dev}<h3>${c}</h3><p>${['Businesky','STRC World','Contoh konsep','Halaman ucapan ulang tahun'][i]}</p><button class="btn" data-i="${i}">Live Preview</button></article>`).join('');
+$('#pf').innerHTML=cat.map((c,i)=>`<article class="card" data-c="${c}" style="filter:hue-rotate(${i*7}deg)">${dev}<h3>${c}</h3><p>${['Businesky','STRC World','Personalky','Halaman ucapan ulang tahun'][i]}</p><button class="btn" data-i="${i}">Live Preview</button></article>`).join('');
 $$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#pf article').forEach(a=>a.hidden=b.textContent!=="Semua"&&a.dataset.c!==b.textContent)});
 $$('[data-i]').forEach(b=>b.onclick=()=>{const u=CFG.preview[b.dataset.i];u?window.open(u,'_blank','noopener'):toast('Live preview belum tersedia.')});
 $('#tl').innerHTML=[["Consultation","Diskusi tujuan dan kebutuhan."],["Planning & Concept","Menyusun struktur dan konsep."],["Design & Development","Desain dibuat menjadi website."],["Review & Revision","Anda meninjau, kami rapikan."],["Launch Your Website","Website siap online."]].map(([t,d],i)=>`<li><b>0${i+1}</b><strong>${t}</strong><p>${d}</p></li>`).join('');
