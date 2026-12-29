@@ -100,9 +100,9 @@ $('#why').innerHTML=[["Premium & Modern Design","Tampilan bersih yang memperkuat
 const cat=["Business Website","Online Store","Personal Website","Creative Website"];
 $('#tabs').innerHTML=["Semua",...cat].map((c,i)=>`<button class="btn" aria-pressed="${!i}">${c}</button>`).join('');
 $('#pf').innerHTML=cat.map((c,i)=>`<article class="card" data-c="${c}">${dev}<h3>${c}</h3><p>${['Businesky','STRC World','Personalky','Halaman ucapan ulang tahun'][i]}</p><button class="btn" data-i="${i}">Live Preview</button></article>`).join('');
-/* Screenshot: img/business.jpg (laptop), img/business-hp.jpg (HP), dst. */
+/* Screenshot: business.jpeg (laptop), business-hp.jpeg (HP), dst. Satu folder dengan index.html */
 $$('#pf article').forEach((a,i)=>{const n=['business','store','personal','creative'][i];
-a.querySelectorAll('.scr').forEach((el,j)=>{const g=new Image();g.alt='Tampilan website '+cat[i];g.onload=()=>{el.classList.add('has');el.replaceChildren(g)};g.src=`img/${n}${j?'-hp':''}.jpg`})});
+a.querySelectorAll('.scr').forEach((el,j)=>{const g=new Image();g.alt='Tampilan website '+cat[i];g.onload=()=>{el.classList.add('has');el.replaceChildren(g)};g.src=`${n}${j?'-hp':''}.jpeg`})});
 $$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#pf article').forEach(a=>a.hidden=b.textContent!=="Semua"&&a.dataset.c!==b.textContent)});
 $$('[data-i]').forEach(b=>b.onclick=()=>{const u=CFG.preview[b.dataset.i];u?window.open(u,'_blank','noopener'):toast('Live preview belum tersedia.')});
 $('#tl').innerHTML=[["Consultation","Diskusi tujuan dan kebutuhan."],["Planning & Concept","Menyusun struktur dan konsep."],["Design & Development","Desain dibuat menjadi website."],["Review & Revision","Anda meninjau, kami rapikan."],["Launch Your Website","Website siap online."]].map(([t,d],i)=>`<li><b>0${i+1}</b><strong>${t}</strong><p>${d}</p></li>`).join('');
